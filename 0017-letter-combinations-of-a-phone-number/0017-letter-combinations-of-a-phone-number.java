@@ -18,15 +18,15 @@ class Solution {
     }
 
     public static void comb(HashMap<Character,String> map , List<String> ls, StringBuilder s, int n , int idx, String digits){
-        if(idx==n){
+        if(idx == n){
             ls.add(s.toString());
             return;
         }
-        String choice=map.get(digits.charAt(idx));
-        for(int j=0 ; j<choice.length() ; j++){
-            s.append(choice.charAt(j));
-            comb(map , ls , s , n, idx+1 , digits);
-            s.deleteCharAt(s.length()-1);
+        String choices = map.get(digits.charAt(idx));
+        for(int j = 0 ; j < choices.length() ; j++){
+            s.append(choices.charAt(j));
+            comb(map,ls,s,n,idx+1,digits);
+            s.deleteCharAt(s.length() - 1);
         }
     return;
     }

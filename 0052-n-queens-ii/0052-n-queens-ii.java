@@ -9,14 +9,15 @@ class Solution {
             Arrays.fill(board[i], '.');
         }
 
-        return solve(0, 0,board, n, leftRow, lowerDiag, upperDiag);
+        return solve(0,board, n, leftRow, lowerDiag, upperDiag);
     }
 
-    public static int solve(int col,int count, char[][] board, int n, int[] leftRow, int[] lowerDiag,
+    public static int solve(int col, char[][] board, int n, int[] leftRow, int[] lowerDiag,
             int[] upperDiag) {
         if (col == n) {
-            return count+1;
+            return 1;
         }
+        int count = 0;
         for (int row = 0; row < n; row++) {
             if (leftRow[row] == 0 && lowerDiag[row + col] == 0
                     && upperDiag[(n - 1) + col - row] == 0) {
@@ -25,7 +26,7 @@ class Solution {
                 lowerDiag[row + col] = 1;
                 upperDiag[(n - 1) + col - row] = 1;
                 board[row][col] = 'Q';
-                count = solve(col + 1,count, board, n, leftRow, lowerDiag, upperDiag);
+                count += solve(col + 1, board, n, leftRow, lowerDiag, upperDiag);
                 board[row][col] = '.';
                 leftRow[row] = 0;
                 lowerDiag[row + col] = 0;

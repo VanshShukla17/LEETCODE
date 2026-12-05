@@ -22,11 +22,12 @@ class Solution {
             ls.add(s.toString());
             return;
         }
+
         String choices = map.get(digits.charAt(idx));
         for(int j = 0 ; j < choices.length() ; j++){
             s.append(choices.charAt(j));
             comb(map,ls,s,n,idx+1,digits);
-            s.deleteCharAt(s.length() - 1);
+            s.deleteCharAt(s.length()-1);
         }
     return;
     }

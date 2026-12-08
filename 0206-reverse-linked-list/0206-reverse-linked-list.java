@@ -11,21 +11,17 @@
 class Solution {
     public ListNode reverseList(ListNode head) {
         if(head == null || head.next == null){
-            return head;
+            return head;//zero or ek element ke liye
         }
         ListNode prev = null;
-        ListNode present = head;
-        ListNode next = present.next;
+        ListNode cur = head;
 
-        while(present != null){
-            present.next = prev;
-            prev = present;
-            present  = next;
-            if(next != null){
-                next = present.next;
-            }
+        while(cur != null){
+            ListNode next = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = next; 
         }
-        head = prev;
-    return head;
+    return prev;
     }
 }

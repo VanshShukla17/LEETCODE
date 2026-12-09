@@ -31,7 +31,7 @@ class Solution {
         ListNode first = head;
         second = prev;
 
-        while(second!=null){
+        while(second!=null){// kyuki second half hamesha first half se chota rahega length even ho ya odd
             ListNode t1 = first.next;
             ListNode t2 = second.next;
             first.next = second;
